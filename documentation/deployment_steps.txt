@@ -1,0 +1,58 @@
+# Deployment Guide: Nirmaan Communication Scorer
+
+This application follows a streamlined microservices deployment strategy:
+- **Backend:** FastAPI service deployed on Render  
+- **Frontend:** React/Vite client deployed on Vercel  
+
+---
+
+## Part 1: Backend Deployment (Render)
+
+1. **Push Code to GitHub**
+   - The repository contains both `backend/` and `frontend/`.
+   - Render builds only the backend by pointing to the correct root directory.
+
+2. **Create a Web Service**
+   - Connect your GitHub account.
+   - Select the repository.
+   - Set **Root Directory:** `backend`
+   - Environment: Python 3
+   - **Build Command:**
+     ```
+     pip install -r requirements.txt && python -m spacy download en_core_web_sm
+     ```
+   - **Start Command:**
+     ```
+     uvicorn app.main:app --host 0.0.0.0 --port $PORT
+     ```
+
+3. **Environment Variables**
+   - This version requires no API keys.  
+   - LanguageTool uses the public API.
+
+4. **Deployment Verification**
+   - API URL: `https://<render-service>.onrender.com/`
+   - Health check:
+     ```json
+     {"status": "API is running"}
+     ```
+
+---
+
+## Part 2: Frontend Deployment (Vercel)
+
+1. **Import GitHub Project**
+   - Select the same repository.
+   - **Root Directory:** `frontend`
+   - Vercel auto-detects Vite.
+
+2. **Build Configuration**
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+
+3. **API Configuration**
+   - Update API base URL in `src/api/client.js` to the Render backend URL.
+   - Push changes to GitHub → triggers automatic redeploy.
+
+4. **Deployment Verification**
+   - Live URL: `https://<vercel-project>.vercel.app/`

@@ -1,11 +1,11 @@
 # Nirmaan AI Communication Scorer
 
+
+https://github.com/user-attachments/assets/4390f259-eb26-4b21-8904-293f72f84290
+
 ## Overview
 
 This is an AI-powered tool designed to analyze and score students' spoken communication skills based on audio transcripts. It evaluates text on multiple parameters including content structure, speech rate, grammar, and user engagement.
-
-**Live Demo:** [Link to your deployed Vercel app will go here]
-**Backend API:** [Link to your Render API will go here]
 
 ## 🛠 Tech Stack
 
